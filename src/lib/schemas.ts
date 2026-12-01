@@ -10,32 +10,30 @@ import { sensConversions } from "@/data/settingsPresets";
 
 const ids = <T extends { id: string }>(items: T[]) => items.map((i) => i.id) as [string, ...string[]];
 
-export const refreshRateSchema = z.union(
-  [60, 75, 144, 165, 240, 280, 360, 480].map((hz) => z.literal(hz)) as unknown as [
-    z.ZodLiteral<number>,
-    z.ZodLiteral<number>,
-    ...z.ZodLiteral<number>[],
-  ],
-  { error: "모니터 주사율을 선택해 주세요." }
-);
+export const refreshRateSchema = z.literal([60, 75, 144, 165, 240, 280, 360, 480], {
+  error: "모니터 주사율을 선택해 주세요.",
+});
 
 /* ---- Onboarding ---------------------------------------------------- */
 
 export const onboardingSchema = z
   .object({
-    monitorHz: z.union([z.literal(60), z.literal(144), z.literal(240), z.literal(360)], {
-      error: "모니터 주사율을 선택해 주세요.",
-    }),
-    dpi: z.union([z.literal(400), z.literal(800), z.literal(1600)], {
-      error: "마우스 DPI를 선택해 주세요.",
-    }),
+    monitorHz: z.literal([60, 144, 240, 360], { error: "모니터 주사율을 선택해 주세요." }),
+    dpi: z.literal([400, 800, 1600], { error: "마우스 DPI를 선택해 주세요." }),
     experience: z.enum(["new", "fps-veteran"], { error: "게임 경험을 선택해 주세요." }),
-    previousGame: z
-      .object({
-        game: z.enum(sensConversions.map((c) => c.game) as [string, ...string[]]),
-        sens: z.number({ error: "감도를 숫자로 입력해 주세요." }).positive("0보다 큰 값을 입력해 주세요.").max(100),
-      })
-      .optional(),
+    // The converter is optional: a game picked without a sensitivity is ignored.
+    previousGame: z.preprocess(
+      (v) => (v && typeof v === "object" && (v as { sens?: unknown }).sens !== undefined ? v : undefined),
+      z
+        .object({
+          game: z.enum(sensConversions.map((c) => c.game) as [string, ...string[]]),
+          sens: z
+            .number({ error: "감도를 숫자로 입력해 주세요." })
+            .positive("0보다 큰 값을 입력해 주세요.")
+            .max(100, "감도 값을 확인해 주세요."),
+        })
+        .optional()
+    ),
   })
   .refine((v) => v.experience === "fps-veteran" || !v.previousGame, {
     path: ["previousGame"],
@@ -91,9 +89,7 @@ export const aimDiagnosisSchema = z
     secondaryWeakness: z
       .enum(["first-shot-miss", "spray-control", "tracking-shake", "low-crosshair", "panic-overaim"])
       .optional(),
-    minutes: z.union([z.literal(5), z.literal(10), z.literal(15)], {
-      error: "하루 투자 가능 시간을 선택해 주세요.",
-    }),
+    minutes: z.literal([5, 10, 15], { error: "하루 투자 가능 시간을 선택해 주세요." }),
     tendency: z.enum(["over", "under", "unsure"], { error: "조준 경향을 선택해 주세요." }),
     currentDpi: z.number().int().min(100).max(32000).optional(),
     currentSens: z.number().positive().max(10).optional(),
