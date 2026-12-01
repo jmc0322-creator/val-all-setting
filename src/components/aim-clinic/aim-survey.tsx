@@ -7,8 +7,8 @@ import { Loader2 } from "lucide-react";
 
 import { practiceMinuteOptions, ranks, weaknessProfiles, weapons } from "@/data/aimRoutines";
 import type { AimDiagnosisResult, AimTendency } from "@/lib/aimDiagnosticEngine";
-import { aimDiagnosisSchema, type AimDiagnosisFormValues } from "@/lib/schemas";
-import { diagnosticsService } from "@/services";
+import { aimDiagnosisSchema, type AimDiagnosisFormValues } from "@/lib/schemas/aim";
+import { aimService } from "@/services/aim";
 import type { PracticeMinutes, Rank, WeaknessId, WeaponId } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -55,7 +55,7 @@ export function AimSurvey() {
 
   const onSubmit = handleSubmit(async (values) => {
     const secondaryWeakness = values.secondaryWeakness === values.primaryWeakness ? undefined : values.secondaryWeakness;
-    setResult(await diagnosticsService.runAim({ ...values, secondaryWeakness }));
+    setResult(await aimService.run({ ...values, secondaryWeakness }));
     scrollTop();
   });
 

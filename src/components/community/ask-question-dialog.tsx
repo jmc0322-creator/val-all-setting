@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { PenSquare } from "lucide-react";
 
-import { qnaPostSchema } from "@/lib/schemas";
-import { communityService } from "@/services";
+import { qnaPostSchema } from "@/lib/schemas/community";
+import { communityService } from "@/services/community";
 import { QNA_CATEGORY_LABELS, type QnaCategory, type QnaPost } from "@/types";
 import { Button } from "@/components/ui/button";
 import {

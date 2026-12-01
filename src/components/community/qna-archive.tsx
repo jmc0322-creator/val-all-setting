@@ -17,7 +17,7 @@ import {
   type Bookmark as BookmarkEntry,
 } from "@/lib/storage";
 import { cn } from "@/lib/utils";
-import { filterPosts, type QnaFilter } from "@/services";
+import { filterPosts, type QnaFilter } from "@/services/community";
 import { QNA_CATEGORY_LABELS, type QnaCategory, type QnaPost } from "@/types";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";

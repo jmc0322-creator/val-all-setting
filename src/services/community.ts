@@ -3,7 +3,7 @@
  * from LocalStorage. Replace the internals with Supabase queries later.
  */
 import { communitySeeds } from "@/data/communitySeeds";
-import { qnaPostSchema, type QnaPostFormValues } from "@/lib/schemas";
+import { qnaPostSchema, type QnaPostFormValues } from "@/lib/schemas/community";
 import { addUserPost, getHelpfulVotes, getUserPosts, toggleHelpful } from "@/lib/storage";
 import type { QnaCategory, QnaPost } from "@/types";
 

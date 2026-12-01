@@ -7,8 +7,8 @@ import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 
 import { cpus, gpus, monitorOptions, ramOptions } from "@/data/hardware";
 import type { PcDiagnosisResult } from "@/lib/pcDiagnosticEngine";
-import { pcDiagnosisSchema, type PcDiagnosisFormValues } from "@/lib/schemas";
-import { diagnosticsService } from "@/services";
+import { pcDiagnosisSchema, type PcDiagnosisFormValues } from "@/lib/schemas/pc";
+import { pcService } from "@/services/pc";
 import {
   BUDGET_LABELS,
   GRIP_LABELS,
@@ -89,7 +89,7 @@ export function PcWizard() {
 
   const run = handleSubmit(async (values) => {
     const gear = values.gear && Object.values(values.gear).some(Boolean) ? values.gear : undefined;
-    const r = await diagnosticsService.runPc({ ...values, gear });
+    const r = await pcService.run({ ...values, gear });
     setResult(r);
     scrollTop();
   });

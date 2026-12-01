@@ -6,7 +6,7 @@ import { CrosshairPreview } from "@/components/common/crosshair-preview";
 
 export function CrosshairCard({ preset, recommended }: { preset: CrosshairPreset; recommended?: boolean }) {
   return (
-    <Card className="gap-4">
+    <Card className="min-w-0 gap-4">
       <CardHeader className="gap-2">
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-[15px]">{preset.name}</CardTitle>

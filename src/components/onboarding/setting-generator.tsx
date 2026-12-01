@@ -6,9 +6,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Info, Sparkles } from "lucide-react";
 
 import { sensConversions } from "@/data/settingsPresets";
-import { onboardingSchema, type OnboardingFormValues } from "@/lib/schemas";
+import { onboardingSchema, type OnboardingFormValues } from "@/lib/schemas/onboarding";
 import type { OnboardingResult } from "@/lib/settingsEngine";
-import { diagnosticsService } from "@/services";
+import { onboardingService } from "@/services/onboarding";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -50,7 +50,7 @@ export function SettingGenerator() {
   const errors = formState.errors;
 
   const onSubmit = handleSubmit(async (values) => {
-    const r = await diagnosticsService.generateOnboarding(values);
+    const r = await onboardingService.generate(values);
     setResult(r);
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   });
@@ -248,7 +248,7 @@ export function SettingGenerator() {
               title="권장 인게임 그래픽 설정표"
               description="설정 > 비디오 메뉴에서 위에서부터 순서대로 맞추세요."
             />
-            <div className="overflow-hidden rounded-xl border">
+            <div className="overflow-x-auto rounded-xl border">
               <table className="w-full text-sm">
                 <thead className="bg-card text-left">
                   <tr>
@@ -264,7 +264,7 @@ export function SettingGenerator() {
                         {s.label}
                         <span className="mt-1 block text-xs md:hidden">{s.why}</span>
                       </td>
-                      <td className="px-4 py-3 font-medium whitespace-nowrap">{s.value}</td>
+                      <td className="px-4 py-3 font-medium md:whitespace-nowrap">{s.value}</td>
                       <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">{s.why}</td>
                     </tr>
                   ))}
