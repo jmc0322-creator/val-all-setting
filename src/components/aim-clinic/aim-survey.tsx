@@ -12,9 +12,9 @@ import { aimService } from "@/services/aim";
 import type { PracticeMinutes, Rank, WeaknessId, WeaponId } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { ChoiceGroup } from "@/components/common/choice-group";
 import { FormField } from "@/components/common/form-field";
+import { NumberInput } from "@/components/common/number-input";
 import { AimReport } from "./aim-report";
 
 type FormInput = {
@@ -29,8 +29,6 @@ type FormInput = {
 };
 
 const weaknessOptions = weaknessProfiles.map((w) => ({ value: w.id, label: w.name, description: w.symptom }));
-
-const numberOrUndefined = (v: string) => (v.trim() === "" ? undefined : Number(v));
 
 function Question({ n, children }: { n: number; children: React.ReactNode }) {
   return (
@@ -209,12 +207,11 @@ export function AimSurvey() {
                     control={control}
                     name="currentDpi"
                     render={({ field }) => (
-                      <Input
+                      <NumberInput
                         aria-label="현재 DPI"
-                        inputMode="numeric"
                         placeholder="DPI (예: 800)"
-                        value={field.value ?? ""}
-                        onChange={(e) => field.onChange(numberOrUndefined(e.target.value))}
+                        value={field.value}
+                        onChange={field.onChange}
                       />
                     )}
                   />
@@ -222,12 +219,12 @@ export function AimSurvey() {
                     control={control}
                     name="currentSens"
                     render={({ field }) => (
-                      <Input
+                      <NumberInput
+                        decimal
                         aria-label="현재 감도"
-                        inputMode="decimal"
                         placeholder="감도 (예: 0.35)"
-                        value={field.value ?? ""}
-                        onChange={(e) => field.onChange(numberOrUndefined(e.target.value))}
+                        value={field.value}
+                        onChange={field.onChange}
                       />
                     )}
                   />

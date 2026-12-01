@@ -11,9 +11,9 @@ import type { OnboardingResult } from "@/lib/settingsEngine";
 import { onboardingService } from "@/services/onboarding";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { ChoiceGroup } from "@/components/common/choice-group";
 import { FormField } from "@/components/common/form-field";
+import { NumberInput } from "@/components/common/number-input";
 import { SectionHeading } from "@/components/common/section-heading";
 import { ShareActions } from "@/components/common/share-actions";
 import { CrosshairCard } from "./crosshair-card";
@@ -162,12 +162,12 @@ export function SettingGenerator() {
                     control={control}
                     name="previousGame.sens"
                     render={({ field }) => (
-                      <Input
+                      <NumberInput
+                        decimal
                         aria-label="이전 게임 감도"
-                        inputMode="decimal"
                         placeholder="예: 1.2"
-                        value={field.value ?? ""}
-                        onChange={(e) => field.onChange(e.target.value === "" ? undefined : Number(e.target.value))}
+                        value={field.value}
+                        onChange={field.onChange}
                       />
                     )}
                   />
