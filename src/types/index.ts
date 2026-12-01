@@ -28,6 +28,8 @@ export type PriceRange = { min: number; max: number };
 
 export type HardwareTier = "S" | "A" | "B" | "C" | "D";
 
+export type CpuSocket = "AM4" | "AM5" | "LGA1151" | "LGA1200" | "LGA1700" | "LGA1851";
+
 export type Cpu = {
   id: string;
   brand: "Intel" | "AMD";
@@ -35,6 +37,8 @@ export type Cpu = {
   cores: number;
   threads: number;
   releaseYear: number;
+  /** Used to prefer drop-in upgrades on the same platform. */
+  socket: CpuSocket;
   tier: HardwareTier;
   /**
    * Estimated average FPS ceiling this CPU can feed in VALORANT
@@ -79,6 +83,31 @@ export type MonitorOption = {
   hz: RefreshRate;
   label: string;
   note: string;
+};
+
+export type PcSymptom = "fps-drop-fight" | "stutter" | "input-lag" | "upgrade-advice";
+
+export const PC_SYMPTOM_LABELS: Record<PcSymptom, string> = {
+  "fps-drop-fight": "교전 시 프레임 드랍",
+  stutter: "화면 끊김 / 스터터링",
+  "input-lag": "인풋렉 체감",
+  "upgrade-advice": "업그레이드 방향 고민",
+};
+
+export type OptimizationTip = {
+  id: string;
+  title: string;
+  detail: string;
+  path?: string;
+  impact: "high" | "medium" | "low";
+  /** Shown for everyone regardless of symptoms. */
+  always?: boolean;
+  /** Shown when any of these symptoms is selected. */
+  symptoms?: PcSymptom[];
+  /** Shown when the diagnosed bottleneck matches. */
+  bottlenecks?: ("cpu" | "gpu" | "ram")[];
+  /** Only relevant on NVIDIA GPUs (Reflex etc.). */
+  nvidiaOnly?: boolean;
 };
 
 /* ------------------------------------------------------------------ */
