@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * GAMER.OS design tokens
+ * Dark industrial / tactical. Accent (#FF4655) is reserved for primary CTAs
+ * and key highlights only. Everything else lives in neutral steel tones.
+ */
+:root {
+  --radius: 0.5rem;
+
+  /* Surfaces */
+  --background: #0b0d10;
+  --foreground: #e2e8f0;
+  --card: #13161b;
+  --card-foreground: #e2e8f0;
+  --popover: #13161b;
+  --popover-foreground: #e2e8f0;
+  --surface-raised: #1a1e25;
+
+  /* Accent */
+  --primary: #ff4655;
+  --primary-foreground: #0b0d10;
+  --secondary: #1a1e25;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1a1e25;
+  --muted-foreground: #8b93a1;
+  --accent: #1a1e25;
+  --accent-foreground: #e2e8f0;
+  --silver: #e2e8f0;
+
+  /* Lines */
+  --border: #232730;
+  --input: #232730;
+  --ring: #ff4655;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --destructive: #ef4444;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-raised: var(--surface-raised);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-silver: var(--silver);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-destructive: var(--destructive);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans), "Pretendard", "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    word-break: keep-all;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Subtle tactical grid for hero/backdrop areas */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  /* Small uppercase mono label, e.g. "SYS // 01" */
+  .label-tactical {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+  }
+}
